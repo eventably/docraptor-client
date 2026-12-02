@@ -84,7 +84,7 @@
     "eslint-plugin-no-secrets": "^1.0.2",
     "eslint-plugin-promise": "^7.0.0",
     "eslint-plugin-security": "^3.0.0",
-    "eslint-plugin-sonarjs": "^2.0.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
     "eslint-plugin-unicorn": "^56.0.0",
     "globals": "^15.0.0",
     "husky": "^9.0.0",
@@ -95,13 +95,15 @@
     "lint-staged": "^15.0.0",
     "markdownlint-cli": "^0.50.1",
     "nodemon": "^3.1.4",
-    "pm2": "^5.4.1",
+    "pm2": "^7.1.2",
     "prettier": "^3.3.2",
     "supertest": "^7.0.0",
     "uuid": "^11.1.1"
   },
   "overrides": {
     "axe-core": "npm:empty-npm-package@1.0.0",
-    "@pm2/agent": "~2.0.4"
+    "micromark-extension-math": {
+      "katex": "^0.18.2"
+    }
   }
 }
