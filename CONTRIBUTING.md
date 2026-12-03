@@ -56,8 +56,9 @@ via the Husky `commit-msg` hook). Examples:
 ## Quality gates
 
 Before pushing, Husky runs `npm run check` (lint + format check + markdown
-lint + the no-axe guard). For larger changes, run the full `npm run check:all` locally — this adds
-tests, duplication, license compliance, and link checking.
+lint + the no-axe guard + knip). For larger changes, run the full
+`npm run check:all` locally — this adds tests, duplication, license
+compliance, link checking, and workflow lint.
 
 Security scans (`npm run security`) require binaries installed by
 `scripts/bootstrap.sh` (trufflehog, osv-scanner, semgrep). The scripts skip
