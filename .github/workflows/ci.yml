@@ -15,10 +15,10 @@ jobs:
     name: Lint & Format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -41,7 +41,7 @@ jobs:
         continue-on-error: true
 
       - name: Upload duplication report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: jscpd-report
           path: reports/jscpd/
@@ -52,10 +52,10 @@ jobs:
     name: TypeScript Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -67,9 +67,9 @@ jobs:
         id: check-ts
         run: |
           if [ -f "tsconfig.json" ]; then
-            echo "has_typescript=true" >> $GITHUB_OUTPUT
+            echo "has_typescript=true" >> "$GITHUB_OUTPUT"
           else
-            echo "has_typescript=false" >> $GITHUB_OUTPUT
+            echo "has_typescript=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run TypeScript compiler
@@ -81,10 +81,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: Test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -97,12 +97,14 @@ jobs:
 
       - name: Set up environment variables
         run: |
-          echo "DOCRAPTOR_API_KEY=${{ secrets.DOCRAPTOR_API_KEY }}" >> $GITHUB_ENV
-          echo "AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}" >> $GITHUB_ENV
-          echo "AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> $GITHUB_ENV
-          echo "AWS_REGION=${{ secrets.AWS_REGION }}" >> $GITHUB_ENV
-          echo "S3_BUCKET=${{ secrets.S3_BUCKET }}" >> $GITHUB_ENV
-          echo "PORT=3000" >> $GITHUB_ENV
+          {
+            echo "DOCRAPTOR_API_KEY=${{ secrets.DOCRAPTOR_API_KEY }}"
+            echo "AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}"
+            echo "AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+            echo "AWS_REGION=${{ secrets.AWS_REGION }}"
+            echo "S3_BUCKET=${{ secrets.S3_BUCKET }}"
+            echo "PORT=3000"
+          } >> "$GITHUB_ENV"
 
       - name: Run tests
         run: npm test
