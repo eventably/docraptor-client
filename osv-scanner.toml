@@ -1,0 +1,10 @@
+# osv-scanner reads this file from the lockfile's directory.
+# Every ignore needs a reason and an expiry. Re-check the advisory when it expires.
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-16
+reason = """glob 6/7/8. Owner decision 2026-12-16 (#65). No fix below glob 14, \
+which breaks rimraf 2 and jest. The only production copy is \
+bunyan -> mv -> rimraf@2.4.5 -> glob@6, used only by bunyan rotating-file \
+streams, which logger.js does not use. The other copies are dev-only."""
